@@ -63,3 +63,5 @@ The INT8 model classified 1,123 of 1,199 isolated validation clips correctly (93
 - The model uses average pooling and 3×3 residual filters. The repository contains the exported model and [label order](classes.json). The public export omits local debugging paths. This is the inference app, with training experiments maintained separately.
 - Training used [Google Speech Commands v2](https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz) by Pete Warden and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The recordings are not included.
 - [Mozilla PDF.js](https://github.com/mozilla/pdf.js) 5.6.205 is bundled with its [licence](static/vendor/LICENSE). AI assistance supported implementation, tests, analysis and documentation.
+
+See the [update log](CHANGELOG.md) for interface changes and verification results.
