@@ -1,5 +1,9 @@
 # Voice Deck update log
 
+## 15 December 2026 — Local notebook setup
+
+Training now prefers extracted audio or the archive in data/. The guide links to the source archive. The notebook checks its SHA-256 before extraction and skips incomplete final packets in temporal replay. Drive is opt-in. Added a one-epoch quick check and [training instructions](models/TRAINING.md). The application still runs offline with its existing model.
+
 ## 15 December 2026 — Starter-style layout
 
 Separated runtime code into src/ and added tools/check_setup.py. Kept the notebook with the exported files in models/.

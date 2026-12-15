@@ -31,14 +31,7 @@ Edit `confidence_threshold` in [models/config.json](models/config.json) as a fra
 
 [Open the training notebook](models/VoiceDeck_efficiency.ipynb) to compare pooling and convolution settings, train the temporal model and export INT8 checkpoints. Training is optional. The Flask app uses the bundled checkpoint.
 
-In a separate Python 3.12 environment install the repository requirements, then run:
-
-```sh
-python -m pip install jupyterlab pandas matplotlib soundfile scikit-learn
-jupyter lab models/VoiceDeck_efficiency.ipynb
-```
-
-Extract [Speech Commands v2](https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz) into `data/speech_commands_v0.02/` in the repository or set `KWS_DATA_HOME` to the parent of that directory. For Colab, put the archive in `My Drive/VoiceDeck/data/`. Each run writes a fresh `runs/<timestamp>/comparison/` folder. Review the scores before replacing the deployed model, categories and config together.
+See [training instructions](models/TRAINING.md). Local mode is the default. The notebook uses extracted audio or the archive under `data/` with a dataset link in the setup guide. Google Drive is optional. Training results stay separate from the deployed model.
 
 ## Try it
 
