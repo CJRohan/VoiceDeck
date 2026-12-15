@@ -10,3 +10,6 @@ __pycache__/
 *.ipynb
 data/
 runs/
+
+!models/VoiceDeck_efficiency.ipynb
+.ipynb_checkpoints/

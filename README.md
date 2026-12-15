@@ -25,6 +25,19 @@ Open [Voice Deck on localhost](http://127.0.0.1:5555). The first installation ne
 
 Edit `confidence_threshold` in [models/config.json](models/config.json) as a fraction between 0 and 1. Restart Flask and reload the browser. The browser applies the threshold after prediction. Lower values can accept more unintended words. Keep the category order aligned with the model outputs.
 
+## Optional training
+
+[Open the training notebook](models/VoiceDeck_efficiency.ipynb) to compare pooling and convolution settings, train the temporal model and export INT8 checkpoints. Training is optional. The Flask app uses the bundled checkpoint.
+
+In a separate Python 3.12 environment install the repository requirements, then run:
+
+```sh
+python -m pip install jupyterlab pandas matplotlib soundfile scikit-learn
+jupyter lab models/VoiceDeck_efficiency.ipynb
+```
+
+Extract [Speech Commands v2](https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz) into `data/speech_commands_v0.02/` in the repository or set `KWS_DATA_HOME` to the parent of that directory. For Colab, put the archive in `My Drive/VoiceDeck/data/`. Each run writes a fresh `runs/<timestamp>/comparison/` folder. Review the scores before replacing the deployed model, categories and config together.
+
 ## Try it
 
 The example deck includes five polls. Click **Start listening**, grant microphone access and say **go** to open the first poll. Say **yes** or **no** and then **go** to continue. Pause about a quarter of a second between words. Turn listening off while explaining slides to reduce accidental actions.
@@ -69,7 +82,7 @@ The INT8 model classified 1,123 of 1,199 isolated validation clips correctly (93
 ## Implementation and attribution
 
 - [Browser segmentation](static/segment.js) → [Flask route](app.py) → [log-mel features](models/features.py) → [INT8 inference](models/inference.py) → [command gate](static/gate.js) → [slide controller](static/deck.js).
-- The model uses average pooling and 3×3 residual filters. The repository contains the exported model and [label order](models/categories.json). The public export omits local debugging paths. This is the inference app, with training experiments maintained separately.
+- The model uses average pooling and 3×3 residual filters. The repository contains the exported model and [label order](models/categories.json). The public export omits local debugging paths. The training notebook is included. Datasets and experiment runs remain separate.
 - Training used [Google Speech Commands v2](https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz) by Pete Warden and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The recordings are not included.
 - [Mozilla PDF.js](https://github.com/mozilla/pdf.js) 5.6.205 is bundled with its [licence](static/vendor/LICENSE). AI assistance supported implementation, tests, analysis and documentation.
 

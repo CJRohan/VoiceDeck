@@ -1,5 +1,9 @@
 # Voice Deck update log
 
+## 15 December 2026 — Training notebook
+
+Added models/VoiceDeck_efficiency.ipynb with portable data paths and metadata export. No retraining or checkpoint replacement.
+
 ## 15 December 2026 — Model packaging and configuration
 
 - Moved inference, features and the unchanged model into models/. Renamed classes.json to categories.json without changing label order.
