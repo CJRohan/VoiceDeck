@@ -1,5 +1,9 @@
 # Voice Deck update log
 
+## 15 December 2026 — Starter-style layout
+
+Separated runtime code into src/ and added tools/check_setup.py. Kept the notebook with the exported files in models/.
+
 ## 15 December 2026 — Training notebook
 
 Added models/VoiceDeck_efficiency.ipynb with portable data paths and metadata export. No retraining or checkpoint replacement.

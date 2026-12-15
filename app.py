@@ -1,7 +1,9 @@
 import time
 import numpy as np
 from flask import Flask, request, render_template
-from models.inference import predict_word, threshold
+from src.inference import predict_word
+from src.artifacts import threshold
+from src.webio import read_audio
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 64000
@@ -17,14 +19,9 @@ def oversized(error):
 @app.post('/predict')
 def predict():
     start=time.perf_counter()
-    if request.mimetype!='application/octet-stream':
-        return {'error':'Expected 16 kHz mono float32 audio'},415
-    raw=request.get_data()
-    if len(raw)!=64000:
-        return {'error':'Send exactly one second of audio'},400
-    wave=np.frombuffer(raw,dtype='<f4').copy()
-    if not np.isfinite(wave).all() or abs(wave).max()>1.01:
-        return {'error':'Invalid amplitude'},400
+    wave, error = read_audio(request)
+    if error:
+        return error
     label, scores = predict_word(wave)
     return dict(label=label, score=max(scores), p=scores,
                 rms=float(np.sqrt(np.mean(wave**2))), ms=(time.perf_counter()-start)*1000)
