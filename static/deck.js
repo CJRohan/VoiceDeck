@@ -173,7 +173,7 @@ window.onpagehide=()=>stop()
 function act(s,data){
  const action=s.gate(data)
  const score=(data.score*100).toFixed(1)+'%'
- statusLine.textContent=(action?'Accepted ':'Ignored ')+data.label+' · '+score
+ statusLine.textContent=(action?'Accepted ':'Ignored ')+data.label+' · '+score+' — Voice control for PDF slides and yes/no polls'
  if(!action)return
  clearTimeout(s.timer)
  el('#prompt').hidden=action!=='confirm'
