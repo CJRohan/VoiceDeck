@@ -10,11 +10,11 @@ function hint(){
  const t=current()
  el('#hint').textContent=t.type==='summary'?'Go to restart and clear answers':t.type==='poll'?
   (t.answer?'Say “go” to continue, or change your answer':'Say “yes” or “no”, then “go”'):
-  deck.items[index+1]?.type==='poll'?'Say “go” for the next poll':index===deck.items.length-1?'Go to restart':'Say “right” or “down” to advance'
+  deck.items[index+1]?.type==='poll'?'Say “go” to open the poll':index===deck.items.length-1?'Go to restart':'Say “right” or “down” to advance'
  el('#position').textContent=t.type==='summary'?'Poll summary':t.type==='poll'?'Poll '+t.number+' / '+deck.polls.length+' · after page '+t.page:'Page '+t.page+' / '+doc.numPages
  el('#progress').style.width=(100*(index+1)/deck.items.length)+'%'
  el('#prev').disabled=index===0
- el('#next').textContent=index===deck.items.length-1?'Restart ↻':'Next →'
+ el('#next').textContent=index===deck.items.length-1?'Go ↻':'Right →'
 }
 async function render(pdf,item,set){
  const sheet=make('div','')
