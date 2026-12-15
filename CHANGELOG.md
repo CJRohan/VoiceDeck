@@ -1,5 +1,12 @@
 # Voice Deck update log
 
+## 15 December 2026 — Model packaging and configuration
+
+- Moved inference, features and the unchanged model into models/. Renamed classes.json to categories.json without changing label order.
+- Set confidence_threshold to 0.75 in models/config.json. Flask passes this value to the browser. Restart Flask and reload after edits.
+- Moved the test suite into tests/ and added a configuration test. All four tests passed. The gate rejected 0.749 and accepted 0.75 for go. The Week 5 simulated microphone replay opened the first poll at 97.7%.
+- Earlier replay measurements used 0.85. The lower threshold has not been evaluated on a full replay set.
+
 ## 15 December 2026 — Navigation labels (214cc23)
 
 - The buttons now read **← Left** and **Right →**. The final button reads **Go ↻** to match the spoken restart command. The poll prompt asks for **go**.

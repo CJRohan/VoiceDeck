@@ -1,0 +1,5 @@
+{
+  "model_file": "avg3-int8.pt",
+  "categories_file": "categories.json",
+  "confidence_threshold": 0.75
+}

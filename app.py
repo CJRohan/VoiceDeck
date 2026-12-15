@@ -1,14 +1,14 @@
 import time
 import numpy as np
 from flask import Flask, request, render_template
-from inference import predict_word
+from models.inference import predict_word, threshold
 
 app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 64000
 
 @app.get('/')
 def home():
-    return render_template('index.html')
+    return render_template('index.html', threshold=threshold)
 
 @app.errorhandler(413)
 def oversized(error):

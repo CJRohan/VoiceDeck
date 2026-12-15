@@ -16,6 +16,15 @@ python app.py
 
 Open [Voice Deck on localhost](http://127.0.0.1:5555). The first installation needs internet. After installation you can start the offline app with `.venv/bin/python app.py`. Use Control+C in the server terminal to stop Flask. The supplied versions were tested on a Mac. TorchScript and the quantisation APIs may emit deprecation warnings.
 
+## Project layout
+
+- `app.py` serves the interface and validates audio requests.
+- `models/` contains the INT8 model, configuration, ordered categories, feature extraction and inference.
+- `tests/` contains Flask tests. Run `python -m unittest -v` from the repository root.
+- `templates/` and `static/` contain the presenter interface and local assets.
+
+Edit `confidence_threshold` in [models/config.json](models/config.json) as a fraction between 0 and 1. Restart Flask and reload the browser. The browser applies the threshold after prediction. Lower values can accept more unintended words. Keep the category order aligned with the model outputs.
+
 ## Try it
 
 The example deck includes five polls. Click **Start listening**, grant microphone access and say **go** to open the first poll. Say **yes** or **no** and then **go** to continue. Pause about a quarter of a second between words. Turn listening off while explaining slides to reduce accidental actions.
@@ -47,7 +56,7 @@ Use up to 100 questions and 180 characters per question, within 64 KB. See [the 
 
 **“Next” can move the deck backwards.** The vocabulary includes **left**, but not **next** or **ext**. During informal use these sounds sometimes triggered **left**, a false positive. The supported **go** command also sometimes produced no action, a missed command. The frequency of either problem in live speech is unknown. Use **right** or **down** to advance, or use the arrow keys.
 
-The browser estimates loudness every 20 ms. Six quiet frames end a segment. Soft, rapid or joined words can be missed or merged. The classifier scores ten commands plus unknown and silence. The controller requires a command score of at least 0.85. A high score can still be wrong, and rejection can occur before the model sees a clip.
+The browser estimates loudness every 20 ms. Six quiet frames end a segment. Soft, rapid or joined words can be missed or merged. The classifier scores ten commands plus unknown and silence. The controller requires a command score of at least 0.75 by default. A high score can still be wrong, and rejection can occur before the model sees a clip.
 
 ### Evidence and next experiments
 
@@ -59,8 +68,8 @@ The INT8 model classified 1,123 of 1,199 isolated validation clips correctly (93
 
 ## Implementation and attribution
 
-- [Browser segmentation](static/segment.js) → [Flask route](app.py) → [log-mel features](features.py) → [INT8 inference](inference.py) → [command gate](static/gate.js) → [slide controller](static/deck.js).
-- The model uses average pooling and 3×3 residual filters. The repository contains the exported model and [label order](classes.json). The public export omits local debugging paths. This is the inference app, with training experiments maintained separately.
+- [Browser segmentation](static/segment.js) → [Flask route](app.py) → [log-mel features](models/features.py) → [INT8 inference](models/inference.py) → [command gate](static/gate.js) → [slide controller](static/deck.js).
+- The model uses average pooling and 3×3 residual filters. The repository contains the exported model and [label order](models/categories.json). The public export omits local debugging paths. This is the inference app, with training experiments maintained separately.
 - Training used [Google Speech Commands v2](https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz) by Pete Warden and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The recordings are not included.
 - [Mozilla PDF.js](https://github.com/mozilla/pdf.js) 5.6.205 is bundled with its [licence](static/vendor/LICENSE). AI assistance supported implementation, tests, analysis and documentation.
 

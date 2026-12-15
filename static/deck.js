@@ -196,7 +196,7 @@ async function predict(s,word){
 }
 mic.onclick=async()=>{
  if(session)return stop()
- const s=session={gate:createGate(),queue:Promise.resolve(),pending:0}
+ const s=session={gate:createGate(Number(document.body.dataset.threshold)),queue:Promise.resolve(),pending:0}
  mic.textContent='Stop listening'
  statusLine.textContent='Starting…'
  try{
