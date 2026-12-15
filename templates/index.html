@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Deck · Presenter</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 44 44" width="38" aria-hidden="true"><rect width="44" height="44" fill="#103937" rx="12"/><path stroke="#a5e9bb" stroke-linecap="round" stroke-width="3" d="M10 19v6m6-12v18m6-22v26m6-20v14m6-10v6"/></svg> Voice Deck</div>
+<button id="load">Open PDF</button><button id="full">Full screen</button><button class="primary" id="mic">Start listening</button></header>
+<main>
+<div class="meta"><span id="name">Voice Deck</span><span id="position" aria-live="polite"></span></div>
+<div id="frame" aria-label="Presentation"><div id="stage"></div></div>
+<div id="progress"></div>
+<nav><button id="prev" aria-label="Previous">← Back</button><div class="center"><strong id="hint">Opening guide…</strong>
+<output id="status">Microphone off</output></div><button id="next">Next →</button></nav>
+<div id="prompt" hidden role="alert">Say “stop” again within five seconds to stop listening.</div>
+<p id="note">Right / down / go → next &nbsp; · &nbsp; Left / up → back &nbsp; · &nbsp; Yes / no → answer &nbsp; · &nbsp; On / off → hints &nbsp; · &nbsp; Stop twice → mic off</p>
+</main>
+<dialog id="setup"><form id="files"><h2>Open a presentation</h2>
+<p>Your PDF and questions stay in this tab. Opening a deck resets its answers.</p>
+<label>Presentation · PDF<input id="pdf" type="file" accept=".pdf,application/pdf"></label>
+<label>Polls · optional UTF-8 text file<input id="txt" type="file" accept=".txt,text/plain"></label>
+<p>One question per line. Use the page number, a vertical bar and a yes/no question. Repeat a number for consecutive questions.</p>
+<pre>2 | Was the model trained locally?
+2 | Would you choose the smaller model?</pre>
+<a href="/static/questions.txt" download>Example questions</a> · <a href="/static/Voice_Deck_Guide.pdf" download>Sample PDF</a>
+<p role="alert" id="error"></p>
+<div class="buttons"><button type="button" id="demo">Restore demo</button><button type="button" id="cancel">Cancel</button><button class="primary" id="open">Open deck</button></div>
+</form></dialog>
+<script src="/static/gate.js"></script><script src="/static/polls.js"></script><script type="module" src="/static/deck.js"></script>
+</body></html>

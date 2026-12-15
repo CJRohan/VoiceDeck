@@ -1,0 +1,5 @@
+1 | Did the deployed model inherit the pruned ResNet weights?
+3 | Did the 192-channel model recover above 90% accuracy?
+3 | Did removing 25% of the internal channels remove 25% of all parameters?
+5 | Would you accept three more mistakes for a 61% smaller file?
+6 | Did the network train again after INT8 conversion?

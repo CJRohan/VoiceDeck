@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.DS_Store
+.env*
+*.wav
+*.mp3
+*.ipynb
+data/
+runs/
