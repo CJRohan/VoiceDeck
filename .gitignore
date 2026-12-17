@@ -14,7 +14,7 @@ runs/
 !models/VoiceDeck_efficiency.ipynb
 .ipynb_checkpoints/
 
-!models/VoiceDeck_model_history.ipynb
+!models/VoiceTech_model_building.ipynb
 !models/ResNet_v05_extended.ipynb
 !models/ResNet_v06_reviewed.ipynb
 !models/VoiceTech_demo.ipynb

@@ -4,3 +4,4 @@ pandas
 matplotlib
 soundfile
 scikit-learn
+torchvision==0.29.2

@@ -29,11 +29,9 @@ Open [Voice Deck on localhost](http://127.0.0.1:5555). The first installation ne
 
 Edit `confidence_threshold` in [models/config.json](models/config.json) as a fraction between 0 and 1. Restart Flask and reload the browser. The browser applies the threshold after prediction. Lower values can accept more unintended words. Keep the category order aligned with the model outputs.
 
-## Optional training
+## Google Colab notebooks
 
-[Open the training notebook](models/VoiceDeck_efficiency.ipynb) to compare pooling and convolution settings, train the temporal model and export INT8 checkpoints. Training is optional. The Flask app uses the bundled checkpoint.
-
-See [training instructions](models/TRAINING.md). Local mode is the default. The notebook uses extracted audio or the archive under `data/` with a dataset link in the setup guide. Google Drive is optional. Training results stay separate from the deployed model.
+See the [notebook guide](models/NOTEBOOKS.md) for file paths and what **Run all** does. For a live prediction, open [VoiceTech_demo.ipynb](models/VoiceTech_demo.ipynb). The Flask app already includes its model and runs independently of Colab.
 
 ## Try it
 

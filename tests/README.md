@@ -34,7 +34,7 @@ The last two methods and isolated unit checks extend the original MS3 evidence. 
 
 ## 3. Probability parity
 
-Use the extracted Speech Commands v2 folder described in [training setup](../models/TRAINING.md). Set SC to the folder that contains left/, right/ and go/. No final-test clips are used.
+Use the extracted Speech Commands v2 folder described in [notebook guide](../models/NOTEBOOKS.md). Set SC to the folder that contains left/, right/ and go/. No final-test clips are used.
 
 ```sh
 SC=data/speech_commands_v0.02
