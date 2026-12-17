@@ -13,3 +13,16 @@ runs/
 
 !models/VoiceDeck_efficiency.ipynb
 .ipynb_checkpoints/
+
+!models/VoiceDeck_model_history.ipynb
+!models/MS2_local.ipynb
+!models/MS2_drive_setup.ipynb
+!models/MS2_drive.ipynb
+!models/ResNet_v01.ipynb
+!models/Pruning_partial.ipynb
+!models/Pruning_commented_partial.ipynb
+!models/ResNet_v02_budget.ipynb
+!models/ResNet_v03_screen.ipynb
+!models/ResNet_v04_confirmation.ipynb
+!models/ResNet_v05_extended.ipynb
+!models/ResNet_v06_reviewed.ipynb
