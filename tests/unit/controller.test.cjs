@@ -1,0 +1,33 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const Segmenter = require('../../static/segment.js')
+const createGate = require('../../static/gate.js')
+const {buildDeck,direction} = require('../../static/polls.js')
+
+test('six quiet frames separate two commands, even across input chunks',()=>{
+  const words=[]
+  const s=new Segmenter(w=>words.push(w))
+  const speak=n=>s.push(new Float32Array(320*n).fill(.1))
+  const quiet=n=>s.push(new Float32Array(320*n))
+  quiet(6); speak(4); quiet(5)
+  assert.equal(words.length,0)
+  quiet(1); speak(4); quiet(6)
+  assert.deepEqual(words.map(w=>w.length),[16000,16000])
+  speak(3); quiet(6); speak(51); quiet(6)
+  assert.equal(words.length,2)
+})
+test('gate rejects low confidence and noncommands and expires confirmation',()=>{
+  const gate=createGate(.75)
+  const check=(label,score,t,result)=>assert.equal(gate({label,score},t),result)
+  check('go',.749,0,''); check('go',.75,1,'go')
+  check('unknown',1,2,'');check('silence',1,3,'')
+  check('stop',1,10,'confirm');check('stop',1,5010,'confirm');check('stop',1,5020,'stop')
+})
+test('poll order, invalid lines and movement',()=>{
+  const deck=buildDeck(2,'1 | Ready?\n1 | Continue?')
+  assert.deepEqual(deck.items.map(x=>x.type),['page','poll','poll','page','summary'])
+  assert.throws(()=>buildDeck(2,'3 | Ready?'),/outside/)
+  assert.throws(()=>buildDeck(2,'Ready?'),/page number/)
+  assert.deepEqual(direction('go'),direction('right'))
+  assert.deepEqual(direction('up'),[0,-1])
+})

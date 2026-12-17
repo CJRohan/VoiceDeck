@@ -9,7 +9,7 @@ class VoiceDeckTests(unittest.TestCase):
         self.client = app.test_client()
 
     def test_configured_threshold(self):
-        folder = Path(__file__).resolve().parents[1] / "models"
+        folder = Path(__file__).resolve().parents[2] / "models"
         config = json.loads((folder / "config.json").read_text())
         page = self.client.get("/").get_data(as_text=True)
         self.assertIn(f'data-threshold="{config["confidence_threshold"]}"', page)

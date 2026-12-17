@@ -1,0 +1,16 @@
+const {chromium}=require('playwright'),assert=require('assert')
+;(async()=>{const b=await chromium.launch({channel:'chrome'})
+try{
+const p=await b.newPage({viewport:{width:1100,height:780}})
+let errors=[];p.on('pageerror',e=>errors.push(e.message))
+await p.goto('http://127.0.0.1:'+(process.argv[2] || 5555));p.setDefaultTimeout(4000)
+const wait=async text=>p.locator('#position').filter({hasText:text}).waitFor()
+await wait('Page 1 /')
+assert.equal(await p.locator('#next').innerText(),'Right →')
+assert.equal(await p.locator('#prev').innerText(),'← Left')
+await p.click('#next');await wait('Poll 1 /');await p.click('#prev');await wait('Page 1 /')
+for(let i=0;i<12;i++){let old=await p.locator('#position').innerText();await p.click('#next');await p.locator('#position').filter({hasText:old}).waitFor({state:'hidden'})}
+await wait('Poll summary');assert.equal(await p.locator('#next').innerText(),'Go ↻')
+await p.click('#next');await wait('Page 1 /');assert.deepEqual(errors,[])
+console.log('Right, Left, 12 advances, summary Go, restart passed. No page exceptions.')
+}finally{await b.close()}})()

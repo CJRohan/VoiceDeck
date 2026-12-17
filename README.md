@@ -18,11 +18,13 @@ Open [Voice Deck on localhost](http://127.0.0.1:5555). The first installation ne
 
 ## Project layout
 
+[Application walkthrough](APPLICATION.md) · [Test commands and evidence](tests/README.md) · [Model history and live Colab demo](models/VoiceTech_demo.ipynb)
+
 - `app.py` serves the interface and routes prediction requests.
 - `models/` contains the INT8 model, configuration, ordered categories and training notebook.
 - `src/` loads artefacts, validates audio, builds features and runs inference. TorchScript already includes the network graph.
 - `tools/check_setup.py` checks the application and model with synthetic silence.
-- `tests/` contains Flask tests. Run `python -m unittest -v` from the repository root.
+- `tests/` contains unit, integration, parity, speech replay, timing and browser checks. Run `python -m unittest -v` from the repository root.
 - `templates/` and `static/` contain the presenter interface and local assets.
 
 Edit `confidence_threshold` in [models/config.json](models/config.json) as a fraction between 0 and 1. Restart Flask and reload the browser. The browser applies the threshold after prediction. Lower values can accept more unintended words. Keep the category order aligned with the model outputs.
